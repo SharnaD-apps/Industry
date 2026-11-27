@@ -1,0 +1,24 @@
+{
+  "max_age_days": 30,
+  "jsearch_searches": [
+    "product manager life sciences in United Kingdom",
+    "product owner life sciences in United Kingdom",
+    "technical project manager life sciences in United Kingdom"
+  ],
+  "jsearch_remote_searches": [],
+  "adzuna_searches": ["product manager", "product owner", "technical project manager"],
+  "adzuna_science_terms": "biotech pharmaceutical pharma life sciences clinical genomics laboratory diagnostics medtech scientific bioinformatics",
+  "science_keywords_strong": [
+    "biotech", "biotechnology", "pharma", "pharmaceutical", "pharmaceuticals", "life science", "life sciences",
+    "clinical", "clinical trials", "genomics", "genomic", "genetics", "bioinformatics", "laboratory", "LIMS", "ELN",
+    "drug discovery", "diagnostics", "medtech", "medical device", "medical devices", "therapeutics", "oncology",
+    "vaccine", "vaccines", "CRO", "molecular", "proteomics", "sequencing", "assay", "synthetic biology", "chemistry",
+    "chemical", "materials science", "neuroscience", "microscopy", "scientific", "scientists", "biology", "biopharma",
+    "precision medicine", "cell therapy", "gene therapy", "quantum", "earth observation", "climate science",
+    "agritech", "crop science"
+  ],
+  "science_keywords_weak": [
+    "research", "R&D", "lab", "labs", "healthcare", "health", "physics", "data science", "experiments", "imaging",
+    "sensors", "energy", "space", "environmental", "sustainability", "hospital", "patients", "NHS"
+  ]
+}

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Science product roles</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF3F4; --surface:#FFFFFF; --ink:#10233A; --muted:#55687A; --line:#D3DEE2;
+  --accent:#0B7A83; --accent-ink:#FFFFFF;
+  --tpm:#0B7A83; --po:#6B4FBB; --tpjm:#B8551C; --pm:#2D6BC4;
+  --new:#C2185B; --warn:#9A5B00; --ok:#1E7B47;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme:dark;
+    --bg:#0E1A24; --surface:#152430; --ink:#E4EEF2; --muted:#93A7B5; --line:#264052;
+    --accent:#3DBAC3; --accent-ink:#06232A;
+    --tpm:#3DBAC3; --po:#A68BF0; --tpjm:#E98A50; --pm:#6FA3EE;
+    --new:#F06292; --warn:#E3A84A; --ok:#5CC98A;
+  }
+}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}
+a{color:var(--accent)}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header{max-width:1200px;margin:0 auto;padding:32px 20px 18px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+h1{font:700 clamp(30px,5vw,48px)/1.02 var(--display);letter-spacing:-.02em;margin:0;max-width:16ch}
+.sub{color:var(--muted);margin:8px 0 0;max-width:60ch}
+.status{display:flex;flex-direction:column;gap:8px;align-items:flex-start;min-width:260px}
+.status p{margin:0;color:var(--muted);font-size:14px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{text-decoration:none;color:var(--ink);display:inline-block;border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:8px;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.btn:disabled{opacity:.6;cursor:progress}
+
+main{max-width:1200px;margin:0 auto;padding:0 20px 48px;display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:start}
+@media (max-width:820px){main{grid-template-columns:1fr}}
+
+aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);display:flex;flex-direction:column;gap:22px}
+@media (max-width:820px){aside{position:static}}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:600;margin-bottom:6px;padding:0}
+.opt{display:flex;align-items:center;gap:8px;padding:3px 0;cursor:pointer}
+.opt input{accent-color:var(--accent);width:16px;height:16px}
+.opt .n{margin-left:auto;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.search{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.hint{font-size:13px;color:var(--muted);margin:4px 0 0}
+
+.summary{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.summary strong{font:700 22px var(--display)}
+.summary span{color:var(--muted);font-size:14px}
+
+ul.jobs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:64px 1fr auto;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+@media (max-width:560px){.job{grid-template-columns:52px 1fr}.job .when{grid-column:2}}
+.tile{width:64px;height:64px;border:2px solid var(--c);border-radius:4px;display:flex;flex-direction:column;justify-content:space-between;padding:3px 5px;color:var(--c);background:color-mix(in srgb,var(--c) 8%,var(--surface))}
+@media (max-width:560px){.tile{width:52px;height:52px}}
+.tile .d{font-size:10px;line-height:1;font-variant-numeric:tabular-nums}
+.tile .ab{font:700 20px/1 var(--display);text-align:center}
+@media (max-width:560px){.tile .ab{font-size:16px}}
+.tile .m{font-size:9px;line-height:1;text-align:right}
+.job h3{margin:0;font:600 17px/1.3 var(--body)}
+.job h3 a{color:var(--ink);text-decoration:none}
+.job h3 a:hover{text-decoration:underline}
+.meta{margin:2px 0 6px;color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.chip.mode-remote{border-color:var(--ok);color:var(--ok)}
+.chip.mode-hybrid{border-color:var(--po);color:var(--po)}
+.chip.mode-onsite{border-color:var(--warn);color:var(--warn)}
+.chip.sci{border-style:dashed}
+.chip.new{background:var(--new);border-color:var(--new);color:#fff;font-weight:600}
+.when{text-align:right;color:var(--muted);font-size:13px;white-space:nowrap}
+
+.empty{padding:40px 0;color:var(--muted);max-width:52ch}
+.sources{margin-top:28px;font-size:13.5px;color:var(--muted)}
+.sources h2{font:600 15px var(--body);color:var(--ink);margin:0 0 6px}
+.sources ul{margin:0;padding-left:18px}
+.src-ok{color:var(--ok)} .src-err{color:var(--warn)}
+
+.also{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.also a{margin-right:10px}
+.boards{margin-top:28px}
+.boards h2{font:600 15px var(--body);margin:0 0 4px}
+.boards .wrap{overflow-x:auto}
+.boards table{border-collapse:collapse;font-size:14px;min-width:520px}
+.boards td{padding:6px 14px 6px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.boards td:first-child{font-weight:500;padding-right:22px}
+.quota{font-size:13px;color:var(--muted);margin:4px 0 0}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);max-width:560px;width:calc(100% - 32px);padding:22px}
+dialog::backdrop{background:rgba(5,15,25,.45)}
+dialog h2{font:700 22px var(--display);margin:0 0 10px}
+dialog label{display:block;font-weight:600;margin:14px 0 4px}
+dialog input,dialog textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+dialog textarea{min-height:110px;resize:vertical}
+dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Product and project roles in science</h1>
+    <p class="sub">Technical product managers, product owners, product managers and technical project managers at science companies. Hybrid or remote, open to UK residents or to people working from anywhere. Updated every 12 hours.</p>
+  </div>
+  <div class="status">
+    <p id="lastLine">Loading listings…</p>
+    <p id="nextLine"></p>
+    <div class="btns">
+      <button class="btn primary" id="reloadBtn">Reload listings</button>
+      <a class="btn" id="runLink" hidden target="_blank" rel="noopener">Run an update now</a>
+      <button class="btn" id="csvBtn">Export CSV</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <aside aria-label="Filters">
+    <input class="search" id="q" type="search" placeholder="Search title or company">
+    <fieldset id="fRole"><legend>Role</legend></fieldset>
+    <fieldset id="fMode"><legend>Way of working</legend></fieldset>
+    <fieldset id="fElig"><legend>Who can apply</legend></fieldset>
+    <fieldset id="fPub"><legend>Listed on</legend></fieldset>
+    <fieldset>
+      <legend>Industry</legend>
+      <label class="opt"><input type="checkbox" id="sciOnly"> Science companies only <span class="n" id="sciN"></span></label>
+      <p class="hint">Matched on keywords like biotech, pharma, genomics and clinical. Edit them in config.json.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Show</legend>
+      <label class="opt"><input type="checkbox" id="newOnly"> New in the latest update</label>
+    </fieldset>
+  </aside>
+
+  <section aria-live="polite">
+    <div class="summary"><strong id="count">0 roles</strong><span id="hidden"></span></div>
+    <ul class="jobs" id="list"></ul>
+    <div class="empty" id="empty" hidden></div>
+    <div class="sources"><h2>Sources on the latest update</h2><ul id="srcList"><li>None yet</li></ul></div>
+    <div class="boards">
+      <h2>Search the boards yourself</h2>
+      <p class="hint">Opens each site with a science search ready. LinkedIn links are set to UK, hybrid or remote, posted in the last 24 hours.</p>
+      <div class="wrap"><table><tbody id="boardLinks"></tbody></table></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+"use strict";
+const ROLES = [
+  { key: "tpm",  label: "Technical product manager", abbr: "TPM" },
+  { key: "po",   label: "Product owner",             abbr: "PO" },
+  { key: "tpjm", label: "Technical project manager", abbr: "TPjM" },
+  { key: "pm",   label: "Product manager",           abbr: "PM" },
+];
+const MODES = [ { key: "remote", label: "Remote" }, { key: "hybrid", label: "Hybrid" }, { key: "onsite", label: "On-site or not stated" } ];
+const ELIG = [ { key: "uk", label: "UK" }, { key: "europe", label: "Europe or EMEA" }, { key: "anywhere", label: "Anywhere in the world" } ];
+const PUBS = [ { key: "linkedin", label: "LinkedIn" }, { key: "indeed", label: "Indeed" }, { key: "glassdoor", label: "Glassdoor" }, { key: "other", label: "Other boards and company sites" } ];
+const PREFS_KEY = "spj.prefs.v2";
+const $ = id => document.getElementById(id);
+const enc = encodeURIComponent;
+
+let data = { updated_at: null, sources: [], hidden_other_countries: 0, jobs: [] };
+let prefs = { roles: ROLES.map(r => r.key), modes: ["remote", "hybrid"], elig: ELIG.map(e => e.key), pubs: PUBS.map(p => p.key), sciOnly: true, newOnly: false, q: "" };
+try { Object.assign(prefs, JSON.parse(localStorage.getItem(PREFS_KEY) || "{}")); } catch {}
+const savePrefs = () => { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch {} };
+
+async function load() {
+  $("reloadBtn").disabled = true;
+  try {
+    const r = await fetch("data/jobs.json?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    data = await r.json();
+  } catch (e) {
+    $("lastLine").textContent = "Couldn’t load data/jobs.json. Open this page through GitHub Pages rather than as a local file.";
+  }
+  $("reloadBtn").disabled = false;
+  render();
+}
+
+function fmtTime(ts) { return new Date(ts).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); }
+function nextRun() {
+  const n = new Date(); const t = new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate(), 6));
+  while (t <= n) t.setUTCHours(t.getUTCHours() + 12);
+  return t;
+}
+function fmtAgo(iso) {
+  if (!iso) return "";
+  const days = Math.floor((Date.now() - new Date(iso)) / 864e5);
+  return days <= 0 ? "Today" : days === 1 ? "Yesterday" : days < 30 ? `${days} days ago` : new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+}
+
+function buildFilters() {
+  const make = (fsId, items, key) => {
+    const fs = $(fsId);
+    for (const it of items) {
+      const lab = document.createElement("label"); lab.className = "opt";
+      const cb = document.createElement("input"); cb.type = "checkbox"; cb.value = it.key; cb.checked = prefs[key].includes(it.key);
+      cb.addEventListener("change", () => { prefs[key] = [...fs.querySelectorAll("input:checked")].map(x => x.value); savePrefs(); render(); });
+      const n = document.createElement("span"); n.className = "n"; n.dataset.k = it.key;
+      lab.append(cb, " " + it.label, n); fs.append(lab);
+    }
+  };
+  make("fRole", ROLES, "roles"); make("fMode", MODES, "modes"); make("fElig", ELIG, "elig"); make("fPub", PUBS, "pubs");
+  $("sciOnly").checked = prefs.sciOnly; $("newOnly").checked = prefs.newOnly; $("q").value = prefs.q;
+}
+
+function visibleJobs() {
+  const q = prefs.q.trim().toLowerCase();
+  return data.jobs.filter(j =>
+    prefs.roles.includes(j.role) && prefs.modes.includes(j.mode) && prefs.elig.includes(j.elig) && prefs.pubs.includes(j.pub) &&
+    (!prefs.sciOnly || j.science) && (!prefs.newOnly || j.is_new) &&
+    (!q || `${j.title} ${j.company}`.toLowerCase().includes(q)));
+}
+
+function render() {
+  if (data.updated_at) {
+    $("lastLine").textContent = "Updated " + fmtTime(data.updated_at);
+    $("nextLine").textContent = "Next update around " + fmtTime(nextRun());
+  } else if (!$("lastLine").textContent.startsWith("Couldn")) {
+    $("lastLine").textContent = "No listings yet. Run the “Update job listings” workflow in your repository’s Actions tab.";
+  }
+  const base = data.jobs.filter(j => !prefs.sciOnly || j.science);
+  const cnt = (f, k) => base.filter(j => j[f] === k).length;
+  for (const [fs, f] of [["fRole", "role"], ["fMode", "mode"], ["fElig", "elig"], ["fPub", "pub"]])
+    document.querySelectorAll(`#${fs} .n`).forEach(n => n.textContent = cnt(f, n.dataset.k));
+  $("sciN").textContent = data.jobs.filter(j => j.science).length;
+
+  const list = visibleJobs();
+  const newCount = list.filter(j => j.is_new).length;
+  $("count").textContent = `${list.length} ${list.length === 1 ? "role" : "roles"}` + (newCount ? `, ${newCount} new` : "");
+  $("hidden").textContent = data.hidden_other_countries ? `${data.hidden_other_countries} hidden because they’re limited to other countries` : "";
+
+  const ul = $("list"); ul.textContent = "";
+  for (const j of list) {
+    const role = ROLES.find(r => r.key === j.role); if (!role) continue;
+    const li = document.createElement("li"); li.className = "job";
+    const tile = document.createElement("div"); tile.className = "tile"; tile.title = role.label;
+    tile.style.setProperty("--c", `var(--${j.role})`);
+    const d = document.createElement("span"); d.className = "d";
+    d.textContent = j.posted ? Math.max(0, Math.floor((Date.now() - new Date(j.posted)) / 864e5)) + "d" : "";
+    const ab = document.createElement("span"); ab.className = "ab"; ab.textContent = role.abbr;
+    const m = document.createElement("span"); m.className = "m"; m.textContent = MODES.find(x => x.key === j.mode).label.split(" ")[0];
+    tile.append(d, ab, m);
+
+    const mid = document.createElement("div");
+    const h = document.createElement("h3"); const a = document.createElement("a");
+    a.href = j.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = j.title; h.append(a);
+    const meta = document.createElement("p"); meta.className = "meta";
+    meta.textContent = [j.company, j.location].filter(Boolean).join(", ") + (j.publisher ? ` (via ${j.publisher})` : "");
+    const chips = document.createElement("div"); chips.className = "chips";
+    const chip = (t, c) => { const s = document.createElement("span"); s.className = "chip " + (c || ""); s.textContent = t; chips.append(s); };
+    if (j.is_new) chip("New", "new");
+    chip(MODES.find(x => x.key === j.mode).label, "mode-" + j.mode);
+    chip(ELIG.find(x => x.key === j.elig).label);
+    if ((j.sci_hits || []).length) chip(j.sci_hits.join(", "), "sci");
+    mid.append(h, meta, chips);
+    if ((j.links || []).length) {
+      const p = document.createElement("p"); p.className = "also"; p.append("Also on ");
+      for (const l of j.links) { const x = document.createElement("a"); x.href = l.url; x.target = "_blank"; x.rel = "noopener"; x.textContent = l.name || "another site"; p.append(x); }
+      mid.append(p);
+    }
+    const when = document.createElement("div"); when.className = "when"; when.textContent = fmtAgo(j.posted);
+    li.append(tile, mid, when); ul.append(li);
+  }
+
+  const empty = $("empty");
+  if (data.updated_at && !list.length) { empty.hidden = false; empty.textContent = "No roles match these filters. Try adding on-site roles or turning off “Science companies only”."; }
+  else empty.hidden = true;
+
+  const src = $("srcList"); src.textContent = "";
+  for (const s of data.sources || []) {
+    const li = document.createElement("li");
+    const a = document.createElement("a"); a.href = s.site; a.target = "_blank"; a.rel = "noopener"; a.textContent = s.name;
+    const m2 = document.createElement("span"); m2.className = s.ok ? "src-ok" : "src-err"; m2.textContent = ": " + s.msg;
+    li.append(a, m2); src.append(li);
+  }
+  if (!(data.sources || []).length) { const li = document.createElement("li"); li.textContent = "None yet"; src.append(li); }
+}
+
+function exportCsv() {
+  const rows = [["Title", "Company", "Role", "Way of working", "Who can apply", "Location", "Science keywords", "Posted", "Listed on", "Link"]];
+  for (const j of visibleJobs()) rows.push([j.title, j.company, ROLES.find(r => r.key === j.role)?.label, MODES.find(m => m.key === j.mode)?.label,
+    ELIG.find(e => e.key === j.elig)?.label, j.location, (j.sci_hits || []).join("; "), j.posted ? j.posted.slice(0, 10) : "", j.publisher, j.url]);
+  const csv = rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv" }));
+  a.download = `science-product-roles-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+function buildBoardLinks() {
+  const tb = $("boardLinks");
+  const sci = '(biotech OR pharma OR "life sciences" OR genomics OR clinical)';
+  for (const r of ROLES) {
+    const q = `"${r.label.toLowerCase()}" ${sci}`;
+    const links = [
+      ["Google", `https://www.google.com/search?q=${enc(q + " jobs UK")}&ibp=htl;jobs`],
+      ["LinkedIn UK", `https://www.linkedin.com/jobs/search/?keywords=${enc(q)}&location=United%20Kingdom&f_WT=2%2C3&f_TPR=r86400`],
+      ["LinkedIn worldwide remote", `https://www.linkedin.com/jobs/search/?keywords=${enc(q)}&location=Worldwide&f_WT=2&f_TPR=r86400`],
+      ["Indeed UK", `https://uk.indeed.com/jobs?q=${enc(q)}&l=United+Kingdom&fromage=1`],
+      ["Glassdoor UK", `https://www.glassdoor.co.uk/Job/jobs.htm?sc.keyword=${enc(q)}&fromAge=1`]
+    ];
+    const tr = document.createElement("tr");
+    const th = document.createElement("td"); th.textContent = r.label; tr.append(th);
+    for (const [name, url] of links) {
+      const td = document.createElement("td"); const a = document.createElement("a");
+      a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = name; td.append(a); tr.append(td);
+    }
+    tb.append(tr);
+  }
+}
+
+// On GitHub Pages (owner.github.io/repo), link straight to the workflow so you can run it by hand
+if (location.hostname.endsWith(".github.io")) {
+  const owner = location.hostname.split(".")[0];
+  const repo = location.pathname.split("/").filter(Boolean)[0] || `${owner}.github.io`;
+  const link = $("runLink"); link.href = `https://github.com/${owner}/${repo}/actions/workflows/update-jobs.yml`; link.hidden = false;
+}
+
+$("reloadBtn").addEventListener("click", load);
+$("csvBtn").addEventListener("click", exportCsv);
+$("sciOnly").addEventListener("change", e => { prefs.sciOnly = e.target.checked; savePrefs(); render(); });
+$("newOnly").addEventListener("change", e => { prefs.newOnly = e.target.checked; savePrefs(); render(); });
+$("q").addEventListener("input", e => { prefs.q = e.target.value; savePrefs(); render(); });
+setInterval(load, 30 * 60 * 1000);
+
+buildFilters(); buildBoardLinks(); load();
+})();
+</script>
+</body>
+</html>
